@@ -1,0 +1,21 @@
+
+name: Despliegue de aplicacion
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Construir imagen Docker
+        run: docker build -t mi-aplicacion .
+
+      - name: Verificar imagen
+        run: docker images
